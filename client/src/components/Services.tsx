@@ -45,7 +45,7 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % service.backgroundMedia.length);
-    }, 4000 + (index * 1000)); // Diferentes tempos para cada card
+    }, 6000 + (index * 1500)); // Diferentes tempos para cada card, mais longo para permitir animações
 
     return () => clearInterval(interval);
   }, [service.backgroundMedia.length, index]);
@@ -65,16 +65,25 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
           <motion.div
             key={mediaIndex}
             className="absolute inset-0"
-            initial={{ opacity: 0, scale: 1.1 }}
+            initial={{ opacity: 0 }}
             animate={{ 
-              opacity: mediaIndex === currentImageIndex ? 0.25 : 0,
-              scale: mediaIndex === currentImageIndex ? 1 : 1.1
+              opacity: mediaIndex === currentImageIndex ? 0.3 : 0,
             }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
+            transition={{ duration: 2, ease: "easeInOut" }}
           >
             <div 
-              className="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700"
-              style={{ backgroundImage: `url(${media})` }}
+              className={`w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700 ${
+                mediaIndex === currentImageIndex 
+                  ? (mediaIndex + index) % 2 === 0 
+                    ? 'animate-ken-burns-1' 
+                    : 'animate-ken-burns-2'
+                  : ''
+              }`}
+              style={{ 
+                backgroundImage: `url(${media})`,
+                backgroundSize: '115%',
+                backgroundPosition: 'center center'
+              }}
             />
           </motion.div>
         ))}

@@ -26,7 +26,7 @@ export default function Hero() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentVideoIndex((prev) => (prev + 1) % backgroundMedia.length);
-    }, 5000); // Troca a cada 5 segundos
+    }, 8000); // Troca a cada 8 segundos para dar tempo das animações
 
     return () => clearInterval(interval);
   }, [backgroundMedia.length]);
@@ -49,9 +49,8 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ 
               opacity: index === currentVideoIndex ? 1 : 0,
-              scale: index === currentVideoIndex ? 1.05 : 1
             }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
+            transition={{ duration: 2, ease: "easeInOut" }}
           >
             {media.type === 'video' ? (
               <video
@@ -65,11 +64,17 @@ export default function Hero() {
               </video>
             ) : (
               <div 
-                className="w-full h-full bg-cover bg-center"
+                className={`w-full h-full bg-cover bg-center ${
+                  index === currentVideoIndex 
+                    ? index % 2 === 0 
+                      ? 'animate-ken-burns-1' 
+                      : 'animate-ken-burns-2'
+                    : ''
+                }`}
                 style={{ 
                   backgroundImage: `url(${media.src})`,
-                  backgroundPosition: 'center',
-                  backgroundSize: 'cover'
+                  backgroundSize: '120%', // Ligeiramente maior para permitir o movimento
+                  backgroundPosition: 'center center'
                 }}
               />
             )}
@@ -81,6 +86,32 @@ export default function Hero() {
         <div className="absolute inset-0" style={{
           background: 'radial-gradient(circle at center, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%)'
         }} />
+        
+        {/* Video indicators */}
+        <div className="absolute bottom-20 right-8 z-10">
+          <div className="flex space-x-2">
+            {backgroundMedia.map((_, index) => (
+              <div
+                key={index}
+                className={`w-3 h-3 rounded-full transition-all duration-500 ${
+                  index === currentVideoIndex 
+                    ? 'bg-primary-500 scale-125 shadow-lg shadow-primary-500/50' 
+                    : 'bg-slate-600/50 hover:bg-slate-500/70'
+                }`}
+              />
+            ))}
+          </div>
+          <div className="text-xs text-slate-400 mt-2 text-center">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="flex items-center justify-center"
+            >
+              <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse mr-1" />
+              LIVE
+            </motion.div>
+          </div>
+        </div>
       </div>
 
       {/* Hero Content */}
