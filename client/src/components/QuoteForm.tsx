@@ -61,9 +61,14 @@ export default function QuoteForm() {
   const onSubmit = async (data: QuoteFormData) => {
     const formData = new FormData();
     
-    Object.entries(data).forEach(([key, value]) => {
-      if (value) formData.append(key, value);
-    });
+    // Garantir que todos os campos obrigatórios estejam presentes
+    formData.append('fullName', data.fullName || '');
+    formData.append('whatsapp', data.whatsapp || '');
+    formData.append('serviceType', data.serviceType || '');
+    
+    // Campos opcionais
+    if (data.squareFootage) formData.append('squareFootage', data.squareFootage);
+    if (data.additionalDetails) formData.append('additionalDetails', data.additionalDetails);
     
     if (selectedFile) {
       formData.append('projectFile', selectedFile);

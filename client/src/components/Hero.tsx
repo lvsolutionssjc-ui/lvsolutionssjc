@@ -93,12 +93,37 @@ export default function Hero() {
           className="mb-8 flex justify-center"
         >
           <div className="relative">
-            {/* Glow layers behind the logo */}
+            {/* Logo-shaped glow layers */}
             <div className="absolute inset-0 transform scale-110">
-              <div className="w-full h-full animate-pulse bg-gradient-radial from-primary-500/30 via-primary-500/20 to-transparent rounded-full blur-xl" />
+              <img 
+                src={logoGif} 
+                alt="" 
+                className="h-80 w-auto opacity-40 blur-lg animate-pulse-glow"
+                style={{
+                  filter: "brightness(3) saturate(2) hue-rotate(10deg) blur(8px)"
+                }}
+              />
             </div>
-            <div className="absolute inset-0 transform scale-125">
-              <div className="w-full h-full animate-glow bg-gradient-radial from-primary-400/20 via-primary-600/15 to-transparent rounded-full blur-2xl" />
+            <div className="absolute inset-0 transform scale-120">
+              <img 
+                src={logoGif} 
+                alt="" 
+                className="h-80 w-auto opacity-20 blur-2xl animate-glow"
+                style={{
+                  filter: "brightness(4) saturate(3) hue-rotate(20deg) blur(16px)"
+                }}
+              />
+            </div>
+            <div className="absolute inset-0 transform scale-130">
+              <img 
+                src={logoGif} 
+                alt="" 
+                className="h-80 w-auto opacity-10 blur-3xl"
+                style={{
+                  filter: "brightness(5) saturate(4) hue-rotate(30deg) blur(24px)",
+                  animation: "pulse-glow 3s ease-in-out infinite alternate"
+                }}
+              />
             </div>
             
             {/* Main logo */}
@@ -106,24 +131,37 @@ export default function Hero() {
               <img 
                 src={logoGif} 
                 alt="LV Solutions Logo" 
-                className="h-32 w-auto animate-float relative z-20"
+                className="h-80 w-auto animate-float relative z-20"
                 style={{
-                  filter: "drop-shadow(0 0 25px rgba(249, 115, 22, 0.8)) drop-shadow(0 0 50px rgba(249, 115, 22, 0.4)) drop-shadow(0 0 75px rgba(249, 115, 22, 0.2))"
+                  filter: "drop-shadow(0 0 30px rgba(249, 115, 22, 0.9)) drop-shadow(0 0 60px rgba(249, 115, 22, 0.6)) drop-shadow(0 0 100px rgba(249, 115, 22, 0.3))"
                 }}
               />
             </div>
             
-            {/* Animated particles around logo */}
+            {/* Animated particles around logo - adjusted for larger size */}
             <div className="absolute inset-0 pointer-events-none">
-              {[...Array(6)].map((_, i) => (
+              {[...Array(8)].map((_, i) => (
                 <div
                   key={i}
-                  className="absolute w-2 h-2 bg-primary-400 rounded-full animate-ping opacity-40"
+                  className="absolute w-3 h-3 bg-primary-400 rounded-full animate-ping opacity-50"
                   style={{
-                    top: `${20 + (i * 15)}%`,
-                    left: `${10 + (i * 20)}%`,
-                    animationDelay: `${i * 0.5}s`,
-                    animationDuration: '3s'
+                    top: `${15 + (i * 10)}%`,
+                    left: `${5 + (i * 12)}%`,
+                    animationDelay: `${i * 0.7}s`,
+                    animationDuration: '4s'
+                  }}
+                />
+              ))}
+              {/* Additional outer ring of particles */}
+              {[...Array(6)].map((_, i) => (
+                <div
+                  key={`outer-${i}`}
+                  className="absolute w-1 h-1 bg-primary-300 rounded-full animate-ping opacity-30"
+                  style={{
+                    top: `${10 + (i * 15)}%`,
+                    right: `${5 + (i * 8)}%`,
+                    animationDelay: `${i * 0.8 + 2}s`,
+                    animationDuration: '5s'
                   }}
                 />
               ))}

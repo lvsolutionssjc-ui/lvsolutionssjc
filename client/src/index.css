@@ -165,3 +165,17 @@
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
 }
+
+/* Scale utilities for logo glow effect */
+.scale-120 {
+  transform: scale(1.2);
+}
+
+.scale-130 {
+  transform: scale(1.3);
+}
+
+/* Enhanced blur utilities */
+.blur-3xl {
+  filter: blur(32px);
+}
