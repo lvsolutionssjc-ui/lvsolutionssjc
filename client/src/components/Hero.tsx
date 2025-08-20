@@ -1,9 +1,36 @@
 import { Calculator, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 import logoGif from "@assets/LVLOGO_1755721165632.gif";
+import v1Image from "@assets/v1_1755721912277.png";
+import v2Image from "@assets/v2_1755721913741.png";
 
 export default function Hero() {
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  
+  // Array de imagens para simular vídeos (até recebermos os vídeos reais)
+  const backgroundMedia = [
+    {
+      type: 'image',
+      src: v1Image,
+      alt: 'Profissional trabalhando com drywall'
+    },
+    {
+      type: 'image', 
+      src: v2Image,
+      alt: 'Equipe instalando steel frame'
+    }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentVideoIndex((prev) => (prev + 1) % backgroundMedia.length);
+    }, 5000); // Troca a cada 5 segundos
+
+    return () => clearInterval(interval);
+  }, [backgroundMedia.length]);
+
   const scrollToQuote = () => {
     const element = document.getElementById('quote');
     if (element) {
@@ -13,18 +40,52 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Video */}
+      {/* Background Media Carousel */}
       <div className="absolute inset-0 z-0">
-        <div className="w-full h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-          {/* Video placeholder - using gradient background as video is not available */}
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')] bg-cover bg-center opacity-30" />
-        </div>
-        <div className="absolute inset-0 video-overlay" />
+        {backgroundMedia.map((media, index) => (
+          <motion.div
+            key={index}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ 
+              opacity: index === currentVideoIndex ? 1 : 0,
+              scale: index === currentVideoIndex ? 1.05 : 1
+            }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+          >
+            {media.type === 'video' ? (
+              <video
+                className="w-full h-full object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+              >
+                <source src={media.src} type="video/mp4" />
+              </video>
+            ) : (
+              <div 
+                className="w-full h-full bg-cover bg-center"
+                style={{ 
+                  backgroundImage: `url(${media.src})`,
+                  backgroundPosition: 'center',
+                  backgroundSize: 'cover'
+                }}
+              />
+            )}
+          </motion.div>
+        ))}
+        
+        {/* Enhanced overlay with gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/70 via-slate-900/50 to-slate-900/80" />
+        <div className="absolute inset-0" style={{
+          background: 'radial-gradient(circle at center, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.8) 100%)'
+        }} />
       </div>
 
       {/* Hero Content */}
       <div className="relative z-10 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Logo with Glow Effect */}
+        {/* Logo with Advanced Glow Effects */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -32,15 +93,41 @@ export default function Hero() {
           className="mb-8 flex justify-center"
         >
           <div className="relative">
-            <img 
-              src={logoGif} 
-              alt="LV Solutions Logo" 
-              className="h-32 w-auto animate-float filter drop-shadow-2xl"
-              style={{
-                filter: "drop-shadow(0 0 20px rgba(249, 115, 22, 0.6)) drop-shadow(0 0 40px rgba(249, 115, 22, 0.4))"
-              }}
-            />
-            <div className="absolute inset-0 animate-glow rounded-full opacity-30" />
+            {/* Glow layers behind the logo */}
+            <div className="absolute inset-0 transform scale-110">
+              <div className="w-full h-full animate-pulse bg-gradient-radial from-primary-500/30 via-primary-500/20 to-transparent rounded-full blur-xl" />
+            </div>
+            <div className="absolute inset-0 transform scale-125">
+              <div className="w-full h-full animate-glow bg-gradient-radial from-primary-400/20 via-primary-600/15 to-transparent rounded-full blur-2xl" />
+            </div>
+            
+            {/* Main logo */}
+            <div className="relative z-10">
+              <img 
+                src={logoGif} 
+                alt="LV Solutions Logo" 
+                className="h-32 w-auto animate-float relative z-20"
+                style={{
+                  filter: "drop-shadow(0 0 25px rgba(249, 115, 22, 0.8)) drop-shadow(0 0 50px rgba(249, 115, 22, 0.4)) drop-shadow(0 0 75px rgba(249, 115, 22, 0.2))"
+                }}
+              />
+            </div>
+            
+            {/* Animated particles around logo */}
+            <div className="absolute inset-0 pointer-events-none">
+              {[...Array(6)].map((_, i) => (
+                <div
+                  key={i}
+                  className="absolute w-2 h-2 bg-primary-400 rounded-full animate-ping opacity-40"
+                  style={{
+                    top: `${20 + (i * 15)}%`,
+                    left: `${10 + (i * 20)}%`,
+                    animationDelay: `${i * 0.5}s`,
+                    animationDuration: '3s'
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </motion.div>
 

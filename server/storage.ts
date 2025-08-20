@@ -59,6 +59,9 @@ export class MemStorage implements IStorage {
       id,
       status: "Novo",
       createdAt: new Date(),
+      squareFootage: insertLead.squareFootage || null,
+      additionalDetails: insertLead.additionalDetails || null,
+      fileName: insertLead.fileName || null,
     };
     this.leads.set(id, lead);
     return lead;
