@@ -1,0 +1,125 @@
+🚀 PROMPT PARA REPLIT
+
+Crie um aplicativo completo para uma empresa de Drywall e Steel Frame, utilizando:
+
+Frontend: React + Vite + TailwindCSS + Framer Motion
+
+Backend: Node.js + Express
+
+Banco de dados: iniciar com banco local do Replit (SQLite ou MongoDB local), mas deixar a arquitetura preparada para migração futura para Supabase.
+
+🎨 Frontend
+
+Hero Page com vídeo de fundo em alta qualidade (os arquivos de vídeo estarão disponíveis na pasta /public/videos) com:
+
+Logo e slogan
+
+Chamada para ação (CTA): botão “Solicite seu orçamento”
+
+Cards de serviços com animações modernas (Framer Motion) e mini vídeos em loop de fundo.
+
+Formulário de orçamento contendo:
+
+Nome completo (input obrigatório)
+
+WhatsApp (com máscara e validação de número)
+
+Tipo de serviço (select: Drywall, Steel Frame, Detalhes Lineares, Pontuais)
+
+Metragem quadrada (input numérico)
+
+Detalhes adicionais da obra (textarea)
+
+Upload opcional de arquivos (PDF ou imagem do projeto)
+
+UX fluida e responsiva com:
+
+Lazy loading de vídeos e imagens
+
+Skeleton loading para evitar travamentos
+
+Dark mode habilitado por padrão
+
+⚙️ Backend (API)
+
+Endpoints REST em Node.js + Express:
+
+POST /api/orcamento → registra um novo orçamento no banco
+
+GET /api/leads → lista todos os leads (com paginação)
+
+PUT /api/lead/:id → atualiza o status do lead (Novo, Em contato, Convertido)
+
+Cada lead deve salvar:
+
+Data/hora do registro
+
+Nome completo
+
+WhatsApp
+
+Tipo de serviço
+
+Metragem quadrada
+
+Observações adicionais
+
+Status (padrão: “Novo”)
+
+Nome do arquivo enviado (se houver upload)
+
+Preparar a camada de persistência para migração futura para Supabase (ex: criar um db.js separado que hoje conecta no banco local mas pode ser facilmente substituído pelo client do Supabase).
+
+📊 Dashboard Administrativo
+
+Página separada acessível em /admin
+
+Login simples (usuário/senha definidos em .env)
+
+Tabela interativa com:
+
+Listagem de todos os leads
+
+Filtros por nome, serviço, status e data
+
+Colunas: Nome, WhatsApp, Serviço, Metragem, Data/Hora, Status
+
+Visualização detalhada de cada orçamento (drawer ou modal) com todos os campos preenchidos
+
+Botão “Converter em contrato” → atualiza status para Convertido
+
+Exportação CSV/PDF dos leads listados
+
+Notificação visual quando um novo lead chega
+
+📁 Estrutura esperada do projeto
+/frontend
+  /src
+    /components
+    /pages
+    /hooks
+    /assets
+  /public
+    /videos   ← vídeos de fundo serão colocados aqui
+/backend
+  server.js
+  /routes
+  /models
+  /controllers
+  db.js       ← camada de banco (hoje local, mas preparada p/ Supabase)
+/shared
+  types.js    ← definição dos tipos usados tanto no front quanto no back
+
+🚀 Requisitos técnicos
+
+Usar React + Vite + TailwindCSS + Framer Motion no frontend
+
+Usar Node.js + Express no backend
+
+Banco inicial: SQLite ou MongoDB local no Replit (explicitar isso no código), mas camada db.js preparada para trocar por Supabase futuramente
+
+Implementar lazy loading para vídeos e imagens para não comprometer performance
+
+UI moderna, responsiva, dark mode habilitado
+
+Preparar o projeto para deploy sem dependência de serviços externos no início
