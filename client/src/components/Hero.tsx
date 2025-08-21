@@ -11,7 +11,7 @@ import v2Image from "@assets/v2_1755721913741.png";
 export default function Hero() {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   
-  // Array com vídeos reais de drywall e imagens de backup
+  // Array apenas com vídeos reais de drywall em loop infinito
   const backgroundMedia = [
     {
       type: 'video',
@@ -22,23 +22,13 @@ export default function Hero() {
       type: 'video', 
       src: drywallVideo2,
       alt: 'Vídeo equipe instalando drywall'
-    },
-    {
-      type: 'image',
-      src: v1Image,
-      alt: 'Profissional trabalhando com drywall'
-    },
-    {
-      type: 'image', 
-      src: v2Image,
-      alt: 'Equipe instalando steel frame'
     }
   ];
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentVideoIndex((prev) => (prev + 1) % backgroundMedia.length);
-    }, 12000); // Troca a cada 12 segundos para aproveitar melhor os vídeos
+    }, 15000); // Troca a cada 15 segundos para aproveitar melhor cada vídeo
 
     return () => clearInterval(interval);
   }, [backgroundMedia.length]);
@@ -64,32 +54,17 @@ export default function Hero() {
             }}
             transition={{ duration: 2, ease: "easeInOut" }}
           >
-            {media.type === 'video' ? (
-              <video
-                className="w-full h-full object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
-              >
-                <source src={media.src} type="video/mp4" />
-              </video>
-            ) : (
-              <div 
-                className={`w-full h-full bg-cover bg-center ${
-                  index === currentVideoIndex 
-                    ? index % 2 === 0 
-                      ? 'animate-ken-burns-1' 
-                      : 'animate-ken-burns-2'
-                    : ''
-                }`}
-                style={{ 
-                  backgroundImage: `url(${media.src})`,
-                  backgroundSize: '120%', // Ligeiramente maior para permitir o movimento
-                  backgroundPosition: 'center center'
-                }}
-              />
-            )}
+            <video
+              className="w-full h-full object-cover"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+            >
+              <source src={media.src} type="video/mp4" />
+              Seu navegador não suporta vídeos HTML5.
+            </video>
           </motion.div>
         ))}
         
