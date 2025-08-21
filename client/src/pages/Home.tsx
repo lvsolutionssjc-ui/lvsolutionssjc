@@ -12,6 +12,7 @@ import v2Image from "@assets/v2_1755721913741.png";
 export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
   
+  // Precarregar apenas as imagens (vídeos são carregados sob demanda)
   const imagesToPreload = [v1Image, v2Image];
 
   return (

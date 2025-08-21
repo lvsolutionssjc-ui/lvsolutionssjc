@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Hammer, Building, Ruler, Target, Check } from "lucide-react";
 import { useState, useEffect } from "react";
+import drywallVideo1 from "@assets/drywallvideo1_1755813019697.mp4";
+import drywallVideo2 from "@assets/drywallvideo2_1755813020938.mp4";
 import v1Image from "@assets/v1_1755721912277.png";
 import v2Image from "@assets/v2_1755721913741.png";
 
@@ -10,7 +12,11 @@ const services = [
     title: "Drywall",
     description: "Paredes e divisórias em gesso acartonado com acabamento perfeito e isolamento acústico.",
     features: ["Paredes divisórias", "Forros decorativos", "Isolamento acústico"],
-    backgroundMedia: [v1Image, v2Image],
+    backgroundMedia: [
+      { type: 'video', src: drywallVideo1 },
+      { type: 'video', src: drywallVideo2 },
+      { type: 'image', src: v1Image }
+    ],
     color: "from-blue-500/20 to-cyan-500/20"
   },
   {
@@ -18,7 +24,11 @@ const services = [
     title: "Steel Frame",
     description: "Estruturas metálicas leves para construções rápidas e sustentáveis.",
     features: ["Estruturas metálicas", "Construção rápida", "Alta resistência"],
-    backgroundMedia: [v2Image, v1Image],
+    backgroundMedia: [
+      { type: 'video', src: drywallVideo2 },
+      { type: 'image', src: v2Image },
+      { type: 'video', src: drywallVideo1 }
+    ],
     color: "from-purple-500/20 to-pink-500/20"
   },
   {
@@ -26,7 +36,11 @@ const services = [
     title: "Detalhes Lineares",
     description: "Acabamentos lineares e molduras para um visual sofisticado e moderno.",
     features: ["Molduras decorativas", "Acabamentos lineares", "Design personalizado"],
-    backgroundMedia: [v1Image, v2Image],
+    backgroundMedia: [
+      { type: 'image', src: v1Image },
+      { type: 'video', src: drywallVideo1 },
+      { type: 'image', src: v2Image }
+    ],
     color: "from-green-500/20 to-emerald-500/20"
   },
   {
@@ -34,7 +48,11 @@ const services = [
     title: "Detalhes Pontuais",
     description: "Reparos específicos e detalhamentos pontuais com máxima precisão.",
     features: ["Reparos localizados", "Acabamentos especiais", "Soluções customizadas"],
-    backgroundMedia: [v2Image, v1Image],
+    backgroundMedia: [
+      { type: 'video', src: drywallVideo2 },
+      { type: 'image', src: v2Image },
+      { type: 'image', src: v1Image }
+    ],
     color: "from-orange-500/20 to-red-500/20"
   }
 ];
@@ -61,30 +79,45 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
     >
       {/* Dynamic Background Images */}
       <div className="absolute inset-0 rounded-xl overflow-hidden">
-        {service.backgroundMedia.map((media: string, mediaIndex: number) => (
+        {service.backgroundMedia.map((media: any, mediaIndex: number) => (
           <motion.div
             key={mediaIndex}
             className="absolute inset-0"
             initial={{ opacity: 0 }}
             animate={{ 
-              opacity: mediaIndex === currentImageIndex ? 0.3 : 0,
+              opacity: mediaIndex === currentImageIndex ? 0.4 : 0,
             }}
             transition={{ duration: 2, ease: "easeInOut" }}
           >
-            <div 
-              className={`w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700 ${
-                mediaIndex === currentImageIndex 
-                  ? (mediaIndex + index) % 2 === 0 
-                    ? 'animate-ken-burns-1' 
-                    : 'animate-ken-burns-2'
-                  : ''
-              }`}
-              style={{ 
-                backgroundImage: `url(${media})`,
-                backgroundSize: '115%',
-                backgroundPosition: 'center center'
-              }}
-            />
+            {media.type === 'video' ? (
+              <video
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{
+                  transform: mediaIndex === currentImageIndex ? 'scale(1.05)' : 'scale(1)'
+                }}
+              >
+                <source src={media.src} type="video/mp4" />
+              </video>
+            ) : (
+              <div 
+                className={`w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-700 ${
+                  mediaIndex === currentImageIndex 
+                    ? (mediaIndex + index) % 2 === 0 
+                      ? 'animate-ken-burns-1' 
+                      : 'animate-ken-burns-2'
+                    : ''
+                }`}
+                style={{ 
+                  backgroundImage: `url(${media.src})`,
+                  backgroundSize: '115%',
+                  backgroundPosition: 'center center'
+                }}
+              />
+            )}
           </motion.div>
         ))}
         

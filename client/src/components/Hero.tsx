@@ -3,14 +3,26 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import logoGif from "@assets/LVLOGO_1755721165632.gif";
+import drywallVideo1 from "@assets/drywallvideo1_1755813019697.mp4";
+import drywallVideo2 from "@assets/drywallvideo2_1755813020938.mp4";
 import v1Image from "@assets/v1_1755721912277.png";
 import v2Image from "@assets/v2_1755721913741.png";
 
 export default function Hero() {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   
-  // Array de imagens para simular vídeos (até recebermos os vídeos reais)
+  // Array com vídeos reais de drywall e imagens de backup
   const backgroundMedia = [
+    {
+      type: 'video',
+      src: drywallVideo1,
+      alt: 'Vídeo profissional trabalhando com drywall'
+    },
+    {
+      type: 'video', 
+      src: drywallVideo2,
+      alt: 'Vídeo equipe instalando drywall'
+    },
     {
       type: 'image',
       src: v1Image,
@@ -26,7 +38,7 @@ export default function Hero() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentVideoIndex((prev) => (prev + 1) % backgroundMedia.length);
-    }, 8000); // Troca a cada 8 segundos para dar tempo das animações
+    }, 12000); // Troca a cada 12 segundos para aproveitar melhor os vídeos
 
     return () => clearInterval(interval);
   }, [backgroundMedia.length]);
