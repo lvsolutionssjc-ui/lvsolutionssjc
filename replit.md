@@ -2,9 +2,9 @@
 
 ## Overview
 
-LV Solutions is a comprehensive web application for a construction company specializing in Drywall and Steel Frame services. The application features a modern marketing website with lead generation capabilities and an administrative dashboard for managing customer inquiries and quotes.
+LV Solutions is a comprehensive web application for a construction company specializing in Drywall and Steel Frame services. The application features a modern marketing website with real video backgrounds, advanced logo effects, and a WhatsApp-integrated quote system that generates pre-formatted messages for direct client communication.
 
-The system is built with a full-stack architecture using React for the frontend, Node.js/Express for the backend, and is designed to handle quote requests, file uploads, and lead management efficiently.
+The system is built with React for the frontend and uses a WhatsApp integration approach instead of traditional database storage for lead management.
 
 ## User Preferences
 
@@ -22,31 +22,33 @@ Preferred communication style: Simple, everyday language.
 - **Theme**: Dark mode enabled by default with custom color schemes
 
 ### Backend Architecture
-- **Runtime**: Node.js with Express.js framework
-- **Database ORM**: Drizzle ORM with PostgreSQL dialect
-- **File Upload**: Multer middleware for handling file uploads (PDF, images)
-- **API Design**: RESTful endpoints for lead management and admin operations
-- **Session Management**: In-memory storage with planned database persistence
-- **Validation**: Shared Zod schemas between frontend and backend
+- **Runtime**: Node.js with Express.js framework (minimal backend for serving static assets)
+- **Communication**: WhatsApp API integration for client communication
+- **No Database**: System uses WhatsApp pre-formatted messages instead of traditional data storage
+- **Validation**: Zod schemas for form validation before WhatsApp message generation
 
-### Database Design
-- **Users Table**: Admin authentication with username/password
-- **Leads Table**: Customer inquiries with contact info, service type, project details, and file attachments
-- **Schema Location**: Shared schema definitions in `/shared/schema.ts`
-- **Migration Strategy**: Drizzle Kit for database migrations
+### WhatsApp Integration
+- **Company Number**: 12987098089
+- **Message Format**: Professional pre-formatted messages with emoji icons
+- **Data Included**: Name, WhatsApp, service type, project location, square footage, urgency level, additional details
+- **Urgency Levels**: Portuguese translations (URGENTE, EMERGENCIAL, etc.)
+- **Direct Opening**: Opens WhatsApp app directly on user's device
 
 ### Component Structure
-- **Page Components**: Home (marketing site) and Admin (dashboard)
+- **Page Components**: Home (marketing site with integrated WhatsApp system)
 - **UI Components**: Comprehensive shadcn/ui component library
-- **Business Components**: Hero section, Services showcase, Quote form, Admin dashboard
-- **Utility Components**: Navigation, Footer, and specialized form components
+- **Business Components**: Hero section with video backgrounds, Services showcase with corresponding videos, WhatsApp quote form
+- **Utility Components**: Navigation, Footer with developer credits, and specialized form components
+- **Video Assets**: Real drywall and steel frame videos integrated throughout the site
 
 ### Key Features
-1. **Marketing Website**: Hero section with video backgrounds, service cards, about section
-2. **Quote System**: Multi-field form with file upload capability and phone number formatting
-3. **Admin Dashboard**: Lead management with filtering, status updates, and CSV export
-4. **File Management**: Secure file upload with type and size validation
-5. **Responsive Design**: Mobile-first approach with adaptive layouts
+1. **Marketing Website**: Hero section with real video backgrounds, service cards with corresponding videos, about section
+2. **WhatsApp Quote System**: Form generates pre-formatted WhatsApp messages with all project details
+3. **Video Integration**: Real drywall and steel frame videos used as backgrounds throughout the site
+4. **Advanced Logo Effects**: 150% size increase with glow effects following transparent shapes
+5. **Portuguese Localization**: Complete Portuguese interface with proper urgency translations
+6. **Developer Credits**: Professional footer with Arckane Codex branding and website link
+7. **Responsive Design**: Mobile-first approach with adaptive layouts
 
 ### Development Configuration
 - **Hot Module Replacement**: Vite development server with fast refresh

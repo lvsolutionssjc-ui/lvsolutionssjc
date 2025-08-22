@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Hammer, Building, Ruler, Target, Check } from "lucide-react";
 import { useState, useEffect } from "react";
-import drywallVideo1 from "@assets/drywallvideo1_1755813019697.mp4";
-import drywallVideo2 from "@assets/drywallvideo2_1755813020938.mp4";
+import drywallVideo from "@assets/drywallvideo1_1755832424697.mp4";
+import frameVideo2 from "@assets/framevideo2_1755832424698.mp4";
+import frameVideo3 from "@assets/framevideo3_1755832424692.mp4";
 import v1Image from "@assets/v1_1755721912277.png";
 import v2Image from "@assets/v2_1755721913741.png";
 
@@ -13,8 +14,7 @@ const services = [
     description: "Paredes e divisórias em gesso acartonado com acabamento perfeito e isolamento acústico.",
     features: ["Paredes divisórias", "Forros decorativos", "Isolamento acústico"],
     backgroundMedia: [
-      { type: 'video', src: drywallVideo1 },
-      { type: 'video', src: drywallVideo2 },
+      { type: 'video', src: drywallVideo },
       { type: 'image', src: v1Image }
     ],
     color: "from-blue-500/20 to-cyan-500/20"
@@ -25,9 +25,9 @@ const services = [
     description: "Estruturas metálicas leves para construções rápidas e sustentáveis.",
     features: ["Estruturas metálicas", "Construção rápida", "Alta resistência"],
     backgroundMedia: [
-      { type: 'video', src: drywallVideo2 },
-      { type: 'image', src: v2Image },
-      { type: 'video', src: drywallVideo1 }
+      { type: 'video', src: frameVideo2 },
+      { type: 'video', src: frameVideo3 },
+      { type: 'image', src: v2Image }
     ],
     color: "from-purple-500/20 to-pink-500/20"
   },
@@ -38,7 +38,7 @@ const services = [
     features: ["Molduras decorativas", "Acabamentos lineares", "Design personalizado"],
     backgroundMedia: [
       { type: 'image', src: v1Image },
-      { type: 'video', src: drywallVideo1 },
+      { type: 'video', src: drywallVideo },
       { type: 'image', src: v2Image }
     ],
     color: "from-green-500/20 to-emerald-500/20"
@@ -49,7 +49,7 @@ const services = [
     description: "Reparos específicos e detalhamentos pontuais com máxima precisão.",
     features: ["Reparos localizados", "Acabamentos especiais", "Soluções customizadas"],
     backgroundMedia: [
-      { type: 'video', src: drywallVideo2 },
+      { type: 'video', src: frameVideo3 },
       { type: 'image', src: v2Image },
       { type: 'image', src: v1Image }
     ],

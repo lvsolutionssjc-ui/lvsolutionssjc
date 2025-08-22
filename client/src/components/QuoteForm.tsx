@@ -53,7 +53,13 @@ export default function QuoteForm() {
     }
     
     if (data.urgency) {
-      message += `⏰ *Urgência:* ${data.urgency}\n`;
+      const urgencyMap = {
+        'low': 'Sem pressa',
+        'medium': 'Normal (15-30 dias)',
+        'high': 'URGENTE (até 15 dias)',
+        'emergency': 'EMERGENCIAL (até 7 dias)'
+      };
+      message += `⏰ *Urgência:* ${urgencyMap[data.urgency as keyof typeof urgencyMap] || data.urgency}\n`;
     }
     
     if (data.additionalDetails) {
@@ -253,8 +259,8 @@ export default function QuoteForm() {
                           <SelectContent>
                             <SelectItem value="low">Sem pressa</SelectItem>
                             <SelectItem value="medium">Normal (15-30 dias)</SelectItem>
-                            <SelectItem value="high">Urgente (até 15 dias)</SelectItem>
-                            <SelectItem value="emergency">Emergencial (até 7 dias)</SelectItem>
+                            <SelectItem value="high">URGENTE (até 15 dias)</SelectItem>
+                            <SelectItem value="emergency">EMERGENCIAL (até 7 dias)</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
