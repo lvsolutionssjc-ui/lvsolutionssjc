@@ -3,29 +3,28 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "framer-motion";
-import { Send, Upload, CheckCircle } from "lucide-react";
+import { Send, MessageCircle, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useCreateLead } from "@/hooks/useLeads";
 import { formatPhoneNumber } from "@/lib/utils";
 
 const quoteSchema = z.object({
   fullName: z.string().min(2, "Nome completo é obrigatório"),
   whatsapp: z.string().min(10, "WhatsApp é obrigatório"),
   serviceType: z.string().min(1, "Selecione o tipo de serviço"),
+  projectLocation: z.string().min(2, "Localização do projeto é obrigatória"),
   squareFootage: z.string().optional(),
+  urgency: z.string().optional(),
   additionalDetails: z.string().optional(),
 });
 
 type QuoteFormData = z.infer<typeof quoteSchema>;
 
 export default function QuoteForm() {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
-  const createLead = useCreateLead();
 
   const form = useForm<QuoteFormData>({
     resolver: zodResolver(quoteSchema),
@@ -33,58 +32,48 @@ export default function QuoteForm() {
       fullName: "",
       whatsapp: "",
       serviceType: "",
+      projectLocation: "",
       squareFootage: "",
+      urgency: "",
       additionalDetails: "",
     },
   });
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const maxSize = 10 * 1024 * 1024; // 10MB
-      const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
-      
-      if (file.size > maxSize) {
-        alert('Arquivo muito grande. Máximo permitido: 10MB');
-        return;
-      }
-      
-      if (!allowedTypes.includes(file.type)) {
-        alert('Tipo de arquivo não permitido. Use PDF, JPG ou PNG.');
-        return;
-      }
-      
-      setSelectedFile(file);
+  const generateWhatsAppMessage = (data: QuoteFormData) => {
+    const companyWhatsApp = "5512987098089"; // Número da empresa
+    
+    let message = `🏗️ *SOLICITAÇÃO DE ORÇAMENTO - LV SOLUTIONS*\n\n`;
+    message += `👤 *Nome:* ${data.fullName}\n`;
+    message += `📱 *WhatsApp:* ${data.whatsapp}\n`;
+    message += `🔧 *Tipo de Serviço:* ${data.serviceType}\n`;
+    message += `📍 *Local do Projeto:* ${data.projectLocation}\n`;
+    
+    if (data.squareFootage) {
+      message += `📏 *Metragem:* ${data.squareFootage} m²\n`;
     }
+    
+    if (data.urgency) {
+      message += `⏰ *Urgência:* ${data.urgency}\n`;
+    }
+    
+    if (data.additionalDetails) {
+      message += `📝 *Detalhes Adicionais:*\n${data.additionalDetails}\n`;
+    }
+    
+    message += `\n✅ *Solicito orçamento para este projeto!*`;
+    
+    return `https://wa.me/${companyWhatsApp}?text=${encodeURIComponent(message)}`;
   };
 
-  const onSubmit = async (data: QuoteFormData) => {
-    const formData = new FormData();
-    
-    // Garantir que todos os campos obrigatórios estejam presentes
-    formData.append('fullName', data.fullName || '');
-    formData.append('whatsapp', data.whatsapp || '');
-    formData.append('serviceType', data.serviceType || '');
-    
-    // Campos opcionais
-    if (data.squareFootage) formData.append('squareFootage', data.squareFootage);
-    if (data.additionalDetails) formData.append('additionalDetails', data.additionalDetails);
-    
-    if (selectedFile) {
-      formData.append('projectFile', selectedFile);
-    }
-
+  const onSubmit = (data: QuoteFormData) => {
     try {
-      await createLead.mutateAsync(formData);
+      const whatsappUrl = generateWhatsAppMessage(data);
+      window.open(whatsappUrl, '_blank');
       setIsSuccess(true);
       form.reset();
-      setSelectedFile(null);
-      
-      setTimeout(() => {
-        setIsSuccess(false);
-      }, 5000);
+      setTimeout(() => setIsSuccess(false), 5000);
     } catch (error) {
-      console.error('Error submitting form:', error);
+      console.error('Erro ao gerar mensagem WhatsApp:', error);
     }
   };
 
@@ -104,7 +93,7 @@ export default function QuoteForm() {
             </span>
           </h2>
           <p className="text-xl text-slate-300">
-            Preencha o formulário abaixo e receba um orçamento personalizado em até 24 horas
+            Preencha o formulário e envie diretamente via WhatsApp para receber seu orçamento
           </p>
         </motion.div>
 
@@ -122,8 +111,8 @@ export default function QuoteForm() {
               className="text-center py-12"
             >
               <CheckCircle className="h-16 w-16 text-green-400 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-slate-50 mb-2">Solicitação Enviada!</h3>
-              <p className="text-slate-300">Entraremos em contato em breve.</p>
+              <h3 className="text-2xl font-bold text-slate-50 mb-2">WhatsApp Aberto!</h3>
+              <p className="text-slate-300">Sua mensagem foi gerada. Complete o envio no WhatsApp.</p>
             </motion.div>
           ) : (
             <Form {...form}>
@@ -225,28 +214,53 @@ export default function QuoteForm() {
                     )}
                   />
 
-                  {/* Upload de Arquivo */}
-                  <div className="space-y-2">
-                    <label className="block text-sm font-medium text-slate-300">
-                      Arquivo do Projeto (opcional)
-                    </label>
-                    <div className="relative">
-                      <input 
-                        type="file" 
-                        onChange={handleFileChange}
-                        accept=".pdf,.jpg,.jpeg,.png"
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                        data-testid="input-project-file"
-                      />
-                      <div className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 border-dashed rounded-lg flex items-center justify-center text-slate-400 hover:border-primary-500 transition-colors duration-300">
-                        <Upload className="mr-2 h-4 w-4" />
-                        <span>
-                          {selectedFile ? selectedFile.name : "Clique para selecionar arquivo"}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="text-xs text-slate-500">Formatos aceitos: PDF, JPG, PNG (máx. 10MB)</p>
-                  </div>
+                  {/* Localização do Projeto */}
+                  <FormField
+                    control={form.control}
+                    name="projectLocation"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-slate-300">Localização do Projeto *</FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field}
+                            placeholder="Ex: São Paulo, SP"
+                            className="bg-slate-700/50 border-slate-600 text-slate-50 placeholder-slate-400 focus:ring-primary-500 focus:border-primary-500"
+                            data-testid="input-project-location"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Urgência */}
+                  <FormField
+                    control={form.control}
+                    name="urgency"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-slate-300">Urgência</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger 
+                              className="bg-slate-700/50 border-slate-600 text-slate-50 focus:ring-primary-500 focus:border-primary-500"
+                              data-testid="select-urgency"
+                            >
+                              <SelectValue placeholder="Selecione a urgência" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="low">Sem pressa</SelectItem>
+                            <SelectItem value="medium">Normal (15-30 dias)</SelectItem>
+                            <SelectItem value="high">Urgente (até 15 dias)</SelectItem>
+                            <SelectItem value="emergency">Emergencial (até 7 dias)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
                   {/* Detalhes Adicionais */}
                   <FormField
@@ -274,12 +288,11 @@ export default function QuoteForm() {
                 <div className="text-center">
                   <Button 
                     type="submit"
-                    disabled={createLead.isPending}
-                    className="bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white px-8 py-4 text-lg font-semibold shadow-2xl transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 text-lg font-semibold shadow-2xl transform hover:scale-105 transition-all duration-300"
                     data-testid="button-submit-quote"
                   >
-                    <Send className="mr-2 h-5 w-5" />
-                    {createLead.isPending ? "Enviando..." : "Enviar Solicitação"}
+                    <MessageCircle className="mr-2 h-5 w-5" />
+                    Enviar via WhatsApp
                   </Button>
                 </div>
               </form>
